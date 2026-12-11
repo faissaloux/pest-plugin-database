@@ -19,7 +19,7 @@ abstract class MysqlTestCase extends BaseTestCase
 
     public static function secondaryDatabase(): string
     {
-        return static::database() . '_secondary';
+        return static::database().'_secondary';
     }
 
     protected function defineEnvironment($app): void
@@ -54,13 +54,13 @@ abstract class MysqlTestCase extends BaseTestCase
     private function connectionConfig(string $database): array
     {
         return [
-            'driver'   => 'mysql',
-            'host'     => '127.0.0.1',
-            'port'     => '3307',
+            'driver' => 'mysql',
+            'host' => '127.0.0.1',
+            'port' => '3307',
             'database' => $database,
             'username' => 'root',
             'password' => 'secret',
-            'prefix'   => '',
+            'prefix' => '',
         ];
     }
 
@@ -81,7 +81,7 @@ abstract class MysqlTestCase extends BaseTestCase
                 throw $e;
             }
 
-            $this->markTestSkipped('MySQL is not reachable: ' . $e->getMessage());
+            $this->markTestSkipped('MySQL is not reachable: '.$e->getMessage());
         }
     }
 }

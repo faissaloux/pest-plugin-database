@@ -5,20 +5,20 @@ declare(strict_types=1);
 namespace Tests;
 
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Orchestra\Testbench\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
     public static function database(): string
     {
-        return sys_get_temp_dir() . DIRECTORY_SEPARATOR .  'pest-plugin-database-testing.sqlite';
+        return sys_get_temp_dir().DIRECTORY_SEPARATOR.'pest-plugin-database-testing.sqlite';
     }
 
     public static function secondaryDatabase(): string
     {
-        return sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pest-plugin-database-secondary.sqlite';
+        return sys_get_temp_dir().DIRECTORY_SEPARATOR.'pest-plugin-database-secondary.sqlite';
     }
 
     protected function defineEnvironment($app): void
@@ -29,15 +29,15 @@ abstract class TestCase extends BaseTestCase
         $app['config']->set('database.default', 'testing');
 
         $app['config']->set('database.connections.testing', [
-            'driver'   => 'sqlite',
+            'driver' => 'sqlite',
             'database' => static::database(),
-            'prefix'   => '',
+            'prefix' => '',
         ]);
 
         $app['config']->set('database.connections.secondary', [
-            'driver'   => 'sqlite',
+            'driver' => 'sqlite',
             'database' => static::secondaryDatabase(),
-            'prefix'   => '',
+            'prefix' => '',
         ]);
     }
 

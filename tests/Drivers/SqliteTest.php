@@ -142,9 +142,9 @@ describe('sqlite specific connection', function () {
 describe('sqlite missing database', function () {
     it('throws when the database file does not exist', function () {
         config()->set('database.connections.missing', [
-            'driver'   => 'sqlite',
-            'database' => sys_get_temp_dir() . '/this-file-does-not-exist.sqlite',
-            'prefix'   => '',
+            'driver' => 'sqlite',
+            'database' => sys_get_temp_dir().'/this-file-does-not-exist.sqlite',
+            'prefix' => '',
         ]);
 
         expect(fn () => dbExpect('missing')->database->tables->toContain([]))

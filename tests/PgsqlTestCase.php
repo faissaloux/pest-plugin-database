@@ -20,7 +20,7 @@ abstract class PgsqlTestCase extends BaseTestCase
 
     public static function secondaryDatabase(): string
     {
-        return static::database() . '_secondary';
+        return static::database().'_secondary';
     }
 
     protected function defineEnvironment($app): void
@@ -57,16 +57,16 @@ abstract class PgsqlTestCase extends BaseTestCase
     private function connectionConfig(string $database): array
     {
         return [
-            'driver'      => 'pgsql',
-            'host'        => '127.0.0.1',
-            'port'        => '5433',
-            'database'    => $database,
-            'username'    => 'postgres',
-            'password'    => 'secret',
-            'charset'     => 'utf8',
-            'prefix'      => '',
+            'driver' => 'pgsql',
+            'host' => '127.0.0.1',
+            'port' => '5433',
+            'database' => $database,
+            'username' => 'postgres',
+            'password' => 'secret',
+            'charset' => 'utf8',
+            'prefix' => '',
             'search_path' => 'public',
-            'sslmode'     => 'prefer',
+            'sslmode' => 'prefer',
         ];
     }
 
@@ -89,7 +89,7 @@ abstract class PgsqlTestCase extends BaseTestCase
                 $exists->execute([$database]);
 
                 if (! $exists->fetchColumn()) {
-                    $pdo->exec('CREATE DATABASE "' . $database . '"');
+                    $pdo->exec('CREATE DATABASE "'.$database.'"');
                 }
             }
         } catch (PDOException $e) {
@@ -97,7 +97,7 @@ abstract class PgsqlTestCase extends BaseTestCase
                 throw $e;
             }
 
-            $this->markTestSkipped('PostgreSQL is not reachable: ' . $e->getMessage());
+            $this->markTestSkipped('PostgreSQL is not reachable: '.$e->getMessage());
         }
     }
 }
