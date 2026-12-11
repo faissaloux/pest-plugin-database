@@ -46,6 +46,8 @@
         }
     },
     "scripts": {
+        "docker:up": "docker compose -f tests/docker-compose.yml up -d",
+        "docker:down": "docker compose -f tests/docker-compose.yml down",
         "refacto": "rector",
         "lint": "pint",
         "test:refacto": "rector --dry-run",
