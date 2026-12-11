@@ -33,8 +33,15 @@ jobs:
             laravel: '11'
           - php: '8.6'
             laravel: '12'
+        include:
+          - laravel: '11'
+            testbench: '^9.0'
+          - laravel: '12'
+            testbench: '^10.14'
+          - laravel: '13'
+            testbench: '^11.4'
 
-    name: PHP ${{ matrix.php }} - PEST ^${{ matrix.pest }} - Laravel ${{ matrix.laravel }} - ${{ matrix.os }} - ${{ matrix.dependency-version }}
+    name: PHP ${{ matrix.php }} - PEST ^${{ matrix.pest }} - Laravel ${{ matrix.laravel }} - Testbench ${{ matrix.testbench }} - ${{ matrix.os }} - ${{ matrix.dependency-version }}
 
     services:
       mysql:
@@ -82,6 +89,9 @@ jobs:
 
     - name: Set Laravel
       run: composer require illuminate/support:^${{ matrix.laravel }} illuminate/database:^${{ matrix.laravel }} --no-interaction --no-update
+
+    - name: Set Testbench
+      run: composer require "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction --no-update
 
     - name: Set Pestphp
       run: composer require "pestphp/pest:^${{ matrix.pest }}" --no-interaction --no-update
