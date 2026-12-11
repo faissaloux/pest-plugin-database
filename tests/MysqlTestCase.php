@@ -14,7 +14,7 @@ abstract class MysqlTestCase extends BaseTestCase
 {
     public static function database(): string
     {
-        return getenv('DB_DATABASE') ?: 'pest_database';
+        return 'pest_database';
     }
 
     public static function secondaryDatabase(): string
@@ -35,7 +35,6 @@ abstract class MysqlTestCase extends BaseTestCase
     {
         parent::setUp();
 
-        // The databases persist between runs, so start from a clean state
         foreach (['testing', 'secondary'] as $connection) {
             Schema::connection($connection)->dropAllViews();
             Schema::connection($connection)->dropAllTables();
@@ -56,11 +55,11 @@ abstract class MysqlTestCase extends BaseTestCase
     {
         return [
             'driver'   => 'mysql',
-            'host'     => getenv('DB_HOST') ?: '127.0.0.1',
-            'port'     => getenv('DB_PORT') ?: '3307',
+            'host'     => '127.0.0.1',
+            'port'     => '3307',
             'database' => $database,
-            'username' => getenv('DB_USERNAME') ?: 'root',
-            'password' => getenv('DB_PASSWORD') ?: 'secret',
+            'username' => 'root',
+            'password' => 'secret',
             'prefix'   => '',
         ];
     }
@@ -69,9 +68,9 @@ abstract class MysqlTestCase extends BaseTestCase
     {
         try {
             $pdo = new PDO(
-                sprintf('mysql:host=%s;port=%s', getenv('DB_HOST') ?: '127.0.0.1', getenv('DB_PORT') ?: '3307'),
-                getenv('DB_USERNAME') ?: 'root',
-                getenv('DB_PASSWORD') ?: 'secret',
+                sprintf('mysql:host=%s;port=%s', '127.0.0.1', '3307'),
+                'root',
+                'secret',
             );
 
             foreach ([static::database(), static::secondaryDatabase()] as $database) {
