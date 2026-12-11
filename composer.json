@@ -20,6 +20,7 @@
         "illuminate/database": "^11.0|^12.0|^13.0"
     },
     "require-dev": {
+        "orchestra/testbench": "^11.4",
         "pestphp/pest-dev-tools": "^3.0.|^4.0|^5.0"
     },
     "autoload": {
@@ -29,6 +30,11 @@
         "files": [
             "src/Autoload.php"
         ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
