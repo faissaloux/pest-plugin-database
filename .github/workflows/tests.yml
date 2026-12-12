@@ -10,7 +10,7 @@ jobs:
         os: [ubuntu-latest]
         php: ['8.2', '8.3', '8.4', '8.5', '8.6']
         laravel: ['12', '13']
-        pest: ['3.0', '4.0', '5.0']
+        pest: ['4.0', '5.0']
         dependency-version: [prefer-lowest, prefer-stable]
         exclude:
           - php: '8.2'
@@ -21,10 +21,6 @@ jobs:
             laravel: '13'
           - php: '8.3'
             pest: '5.0'
-          - php: '8.5'
-            pest: '3.0'
-          - php: '8.6'
-            pest: '3.0'
           - php: '8.6'
             pest: '4.0'
           - php: '8.6'
