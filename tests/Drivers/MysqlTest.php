@@ -6,6 +6,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\ExpectationFailedException;
+use Illuminate\Database\QueryException;
 use Tests\MysqlTestCase;
 
 use function Faissaloux\PestDatabase\expect as dbExpect;
@@ -142,6 +143,6 @@ describe('mysql missing database', function () {
         ));
 
         expect(fn () => dbExpect('missing')->database->tables->toHaveCount(0))
-            ->toThrow(Throwable::class);
+            ->toThrow(QueryException::class, "Unknown database 'pest_database_does_not_exist'");
     });
 });
