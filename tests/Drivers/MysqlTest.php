@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\QueryException;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\ExpectationFailedException;
-use Illuminate\Database\QueryException;
 use Tests\MysqlTestCase;
 
 use function Faissaloux\PestDatabase\expect as dbExpect;
