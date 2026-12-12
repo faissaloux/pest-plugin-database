@@ -18,7 +18,7 @@ class Tables
     /**
      * @param  array<string>  $tables
      */
-    public function toBe(array $tables): Tables
+    public function toContain(array $tables): Tables
     {
         $actualTables = $this->getTables();
 

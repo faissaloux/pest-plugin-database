@@ -9,8 +9,9 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         php: ['8.2', '8.3', '8.4', '8.5', '8.6']
-        laravel: ['11', '12', '13']
-        pest: ['3.0', '4.0', '5.0']
+        laravel: ['12', '13']
+        pest: ['4.0', '5.0']
+        testbench: ['10.14', '11.4']
         dependency-version: [prefer-lowest, prefer-stable]
         exclude:
           - php: '8.2'
@@ -21,20 +22,47 @@ jobs:
             laravel: '13'
           - php: '8.3'
             pest: '5.0'
-          - php: '8.5'
-            pest: '3.0'
-          - php: '8.5'
-            pest: '11'
-          - php: '8.6'
-            pest: '3.0'
           - php: '8.6'
             pest: '4.0'
           - php: '8.6'
-            laravel: '11'
-          - php: '8.6'
             laravel: '12'
+          - pest: '4.0'
+            testbench: '11.4'
+          - pest: '5.0'
+            testbench: '10.14'
+          - laravel: '12'
+            testbench: '11.4'
+          - laravel: '13'
+            testbench: '10.14'
 
-    name: PHP ${{ matrix.php }} - PEST ^${{ matrix.pest }} - Laravel ${{ matrix.laravel }} - ${{ matrix.os }} - ${{ matrix.dependency-version }}
+    name: PHP ${{ matrix.php }} - PEST ^${{ matrix.pest }} - Laravel ^${{ matrix.laravel }} - Testbench ^${{ matrix.testbench }} - ${{ matrix.os }} - ${{ matrix.dependency-version }}
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: secret
+          MYSQL_DATABASE: pest_database
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -psecret"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: secret
+          POSTGRES_DB: pest_database
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
 
     steps:
     - name: Checkout
@@ -44,6 +72,7 @@ jobs:
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php }}
+        extensions: pdo_sqlite, pdo_mysql, pdo_pgsql
         tools: composer:v2
         coverage: none
 
@@ -55,11 +84,14 @@ jobs:
     - name: Set Laravel
       run: composer require illuminate/support:^${{ matrix.laravel }} illuminate/database:^${{ matrix.laravel }} --no-interaction --no-update
 
+    - name: Set Testbench
+      run: composer require "orchestra/testbench:^${{ matrix.testbench }}" --dev --no-interaction --no-update
+
     - name: Set Pestphp
       run: composer require "pestphp/pest:^${{ matrix.pest }}" --no-interaction --no-update
 
     - name: Install PHP dependencies
       run: composer update --${{ matrix.dependency-version }} --no-interaction --no-progress --ansi
 
-    # - name: Unit Tests
-    #   run: composer test:unit
+    - name: Unit Tests
+      run: composer test:unit

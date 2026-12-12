@@ -13,7 +13,7 @@ final class Mysql implements Driver
 
     public function getTables(string $database): array
     {
-        $tables = DB::connection($this->connection)->select('SHOW TABLES');
+        $tables = DB::connection($this->connection)->select("SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'");
         /** @var array<string> $tables */
         $tables = collect($tables)->pluck("Tables_in_$database")->toArray();
 
