@@ -15,12 +15,13 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "pestphp/pest": "^3.0|^4.0|^5.0",
-        "illuminate/support": "^11.0|^12.0|^13.0",
-        "illuminate/database": "^11.0|^12.0|^13.0"
+        "pestphp/pest": "^4.0|^5.0",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0"
     },
     "require-dev": {
-        "pestphp/pest-dev-tools": "^3.0.|^4.0|^5.0"
+        "orchestra/testbench": "^10.14|^11.4",
+        "pestphp/pest-dev-tools": "^4.0|^5.0"
     },
     "autoload": {
         "psr-4": {
@@ -29,6 +30,11 @@
         "files": [
             "src/Autoload.php"
         ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -40,6 +46,8 @@
         }
     },
     "scripts": {
+        "docker:up": "docker compose -f tests/docker-compose.yml up -d",
+        "docker:down": "docker compose -f tests/docker-compose.yml down",
         "refacto": "rector",
         "lint": "pint",
         "test:refacto": "rector --dry-run",

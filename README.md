@@ -36,7 +36,7 @@ expect()->database->toBe('database');
 
 Check tables in your database.
 ```php
-expect()->database->tables->toBe(['users', 'posts']);
+expect()->database->tables->toContain(['users', 'posts']);
 ```
 
 Check number of tables in your database.
