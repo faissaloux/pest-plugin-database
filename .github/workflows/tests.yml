@@ -11,6 +11,7 @@ jobs:
         php: ['8.2', '8.3', '8.4', '8.5', '8.6']
         laravel: ['12', '13']
         pest: ['4.0', '5.0']
+        testbench: ['10.14', '11.4']
         dependency-version: [prefer-lowest, prefer-stable]
         exclude:
           - php: '8.2'
@@ -25,13 +26,12 @@ jobs:
             pest: '4.0'
           - php: '8.6'
             laravel: '12'
-        include:
-          - laravel: '12'
-            testbench: '^10.14'
-          - laravel: '13'
-            testbench: '^11.4'
+          - pest: '4.0'
+            testbench: '11.4'
+          - pest: '5.0'
+            testbench: '10.14'
 
-    name: PHP ${{ matrix.php }} - PEST ^${{ matrix.pest }} - Laravel ${{ matrix.laravel }} - Testbench ${{ matrix.testbench }} - ${{ matrix.os }} - ${{ matrix.dependency-version }}
+    name: PHP ${{ matrix.php }} - PEST ^${{ matrix.pest }} - Laravel ^${{ matrix.laravel }} - Testbench ^${{ matrix.testbench }} - ${{ matrix.os }} - ${{ matrix.dependency-version }}
 
     services:
       mysql:
@@ -81,7 +81,7 @@ jobs:
       run: composer require illuminate/support:^${{ matrix.laravel }} illuminate/database:^${{ matrix.laravel }} --no-interaction --no-update
 
     - name: Set Testbench
-      run: composer require "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction --no-update
+      run: composer require "orchestra/testbench:^${{ matrix.testbench }}" --dev --no-interaction --no-update
 
     - name: Set Pestphp
       run: composer require "pestphp/pest:^${{ matrix.pest }}" --no-interaction --no-update
