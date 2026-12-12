@@ -7,7 +7,7 @@ namespace Faissaloux\PestDatabase\Drivers;
 use Faissaloux\PestDatabase\Contracts\Driver;
 use Illuminate\Support\Facades\DB;
 
-final class Pgsql implements Driver
+final readonly class Pgsql implements Driver
 {
     public function __construct(private ?string $connection = null) {}
 

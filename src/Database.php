@@ -20,7 +20,7 @@ class Database
         /** @var string $driver */
         $driver = DB::connection($connection)->getConfig('driver');
         $driverClass = 'Faissaloux\PestDatabase\Drivers\\'.ucfirst($driver);
-        $driverInterface = 'Faissaloux\PestDatabase\Contracts\Driver';
+        $driverInterface = Driver::class;
 
         if (class_exists($driverClass) && in_array($driverInterface, class_implements($driverClass))) {
             /** @var class-string<Driver> $driverClass */
