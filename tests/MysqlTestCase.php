@@ -24,8 +24,6 @@ abstract class MysqlTestCase extends BaseTestCase
 
     protected function defineEnvironment($app): void
     {
-        $this->ensureDatabasesExist();
-
         $app['config']->set('database.default', 'testing');
         $app['config']->set('database.connections.testing', $this->connectionConfig(static::database()));
         $app['config']->set('database.connections.secondary', $this->connectionConfig(static::secondaryDatabase()));
@@ -33,6 +31,8 @@ abstract class MysqlTestCase extends BaseTestCase
 
     protected function setUp(): void
     {
+        $this->ensureDatabasesExist();
+
         parent::setUp();
 
         foreach (['testing', 'secondary'] as $connection) {

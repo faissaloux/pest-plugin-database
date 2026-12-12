@@ -23,9 +23,6 @@ abstract class TestCase extends BaseTestCase
 
     protected function defineEnvironment($app): void
     {
-        file_put_contents(static::database(), '');
-        file_put_contents(static::secondaryDatabase(), '');
-
         $app['config']->set('database.default', 'testing');
 
         $app['config']->set('database.connections.testing', [
@@ -43,6 +40,8 @@ abstract class TestCase extends BaseTestCase
 
     protected function setUp(): void
     {
+        $this->ensureDatabasesExist();
+
         parent::setUp();
 
         Schema::create('users', function (Blueprint $table) {
@@ -54,6 +53,12 @@ abstract class TestCase extends BaseTestCase
             $table->id();
             $table->string('title');
         });
+    }
+
+    private function ensureDatabasesExist(): void
+    {
+        file_put_contents(static::database(), '');
+        file_put_contents(static::secondaryDatabase(), '');
     }
 
     protected function tearDown(): void
