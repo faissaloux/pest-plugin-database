@@ -9,7 +9,7 @@ use Pest\Expectation;
 
 class Driver
 {
-    public function __construct(private ?string $connection = null) {}
+    public function __construct(private readonly ?string $connection = null) {}
 
     public function toBe(string $driver): Driver
     {

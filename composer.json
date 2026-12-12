@@ -48,10 +48,14 @@
     "scripts": {
         "docker:up": "docker compose -f tests/docker-compose.yml up -d",
         "docker:down": "docker compose -f tests/docker-compose.yml down",
-        "refacto": "rector",
-        "lint": "pint",
-        "test:refacto": "rector --dry-run",
-        "test:lint": "pint --test",
+        "lint": [
+            "rector",
+            "pint"
+        ],
+        "test:lint": [
+            "rector --dry-run",
+            "pint --test"
+        ],
         "test:types": "phpstan analyse --ansi",
         "test:unit": "pest --colors=always",
         "test": [

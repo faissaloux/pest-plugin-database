@@ -8,7 +8,7 @@ use Exception;
 use Faissaloux\PestDatabase\Contracts\Driver;
 use Illuminate\Support\Facades\DB;
 
-final class Sqlite implements Driver
+final readonly class Sqlite implements Driver
 {
     public function __construct(private ?string $connection = null) {}
 

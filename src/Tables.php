@@ -11,8 +11,8 @@ use Pest\Expectation;
 class Tables
 {
     public function __construct(
-        private Driver $driver,
-        private ?string $connection = null,
+        private readonly Driver $driver,
+        private readonly ?string $connection = null,
     ) {}
 
     /**
@@ -42,8 +42,7 @@ class Tables
     private function getTables(): array
     {
         $database = DB::connection($this->connection)->getDatabaseName();
-        $tables = $this->driver->getTables($database);
 
-        return $tables;
+        return $this->driver->getTables($database);
     }
 }
